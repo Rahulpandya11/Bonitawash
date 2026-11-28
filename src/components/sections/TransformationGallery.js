@@ -3,10 +3,10 @@ import AccordionGallery from './AccordionGallery';
 import './TransformationGallery.css';
 
 const TRANSFORMATION_ITEMS = [
-    { image: '/videos/IMG_0330.MOV', label: 'Exterior Wash Finish' },
-    { image: '/videos/IMG_5907.MOV', label: 'Premium Detail Result' },
-    { image: '/videos/IMG_5908.MP4', label: 'Interior Refresh Look' },
-    { image: '/videos/IMG_6500.MOV', label: 'Final Shine Reveal' }
+    { image: '/videos/exterior-wash-finish.mp4', label: 'Exterior Wash Finish' },
+    { image: '/videos/premium-detail-result.mp4', label: 'Premium Detail Result' },
+    { image: '/videos/interior-refresh.mp4', label: 'Interior Refresh Look' },
+    { image: '/videos/final-shine-reveal.mp4', label: 'Final Shine Reveal' }
 ];
 
 const REEL_HEIGHT = 640;

@@ -20,7 +20,7 @@ const Testimonials = () => {
                         <a href="https://share.google/GywTiX2meFbm0Rh9R" target="_blank" rel="noopener noreferrer" className="review-info-link">
                             <div className="review-info">
                                 <span className="review-count">447 reviews</span>
-                                <img src="/images/google.jpeg" alt="Google" className="google-logo" />
+                                <img loading="lazy" decoding="async" src="/images/google.jpeg" alt="Google" className="google-logo" />
                             </div>
                         </a>
                     </div>
@@ -68,7 +68,7 @@ const Testimonials = () => {
                         />
                     </div>
                     <div className="team-image team-image--compact">
-                        <img src="/images/testomorinal.jpg" alt="Our Team" />
+                        <img loading="lazy" decoding="async" src="/images/testomorinal.jpg" alt="Our Team" />
                     </div>
                     <div className="since-text">
                         <i className="fas fa-heart"></i>

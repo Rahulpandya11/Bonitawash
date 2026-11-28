@@ -135,7 +135,7 @@ const Compare = () => (
       <div className="detailing-gallery">
         {headlightImages.map((item) => (
           <article className="detailing-card" key={item.title}>
-            <img src={item.src} alt={item.title} className="detailing-image" />
+            <img loading="lazy" decoding="async" src={item.src} alt={item.title} className="detailing-image" />
             <div className="detailing-card-body">
               <h4>{item.title}</h4>
               <p>{item.description}</p>

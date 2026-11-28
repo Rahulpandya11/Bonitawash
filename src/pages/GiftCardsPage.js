@@ -6,11 +6,11 @@ const GiftCardsPage = () => {
     return (
         <>
             <PageHero
-                title="Gift Cards & Membership"
-                subtitle="Join our car wash membership, give the gift of a clean car, or save with our multi-wash packages."
+                title="Gift Cards"
+                subtitle="Give the gift of a clean car, or save with our multi-wash packages."
                 ctaText="Book A Detail"
-                secondaryText="View Membership"
-                secondaryPath="/gift-cards#membership"
+                secondaryText="View Memberships"
+                secondaryPath="/services#membership"
             />
             <GiftCards />
         </>

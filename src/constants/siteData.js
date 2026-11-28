@@ -2,7 +2,7 @@ export const NAV_LINKS = [
     { label: 'Home', path: '/' },
     { label: 'Car Wash', path: '/services' },
     { label: 'Detailing', path: '/detailing' },
-    { label: 'Gift Cards & Membership', path: '/gift-cards' },
+    { label: 'Gift Cards', path: '/gift-cards' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' }
@@ -162,25 +162,28 @@ export const SEASONAL_PROMOS = [
         id: 'winter-membership',
         start: { month: 11, day: 1 },
         end: { month: 2, day: 29 },
-        eyebrow: 'Winter Membership',
+        emoji: '🎄',
+        eyebrow: 'Holiday Membership',
         title: 'Keep Your Car Clean All Winter',
-        description: 'Sign up for a car wash membership and wash as often as you need through the rainy season. Ask our cashier on your next visit or contact us to sign up.',
+        description: 'Join a monthly car wash membership and get a free hand wax once a month. Ask our cashier on your next visit or contact us to sign up.',
         ctaText: 'View Memberships',
-        ctaPath: '/gift-cards#membership'
+        ctaPath: '/services#membership'
     }
 ];
 
 export const MEMBERSHIP = {
-    eyebrow: 'Winter Membership',
-    title: 'Winter Car Wash Membership',
-    subtitle: 'Rain, mud and road grime all season long? An unlimited monthly pass keeps your car clean all winter long.',
+    eyebrow: 'Holiday Membership',
+    title: 'Car Wash Membership',
+    subtitle: 'Rain, mud and road grime all season long? A monthly membership keeps your car clean all winter.',
+    perk: 'Free hand wax once a month',
     plans: [
-        { name: 'Exterior Wash Monthly Pass', price: '$49.95', features: 6 },
-        { name: 'Victorian Wash Monthly Pass', price: '$78.95', features: 12 },
-        { name: 'VIP Wash Membership', price: '$98.95', features: 15 }
+        { name: 'VIP Wash Membership', price: '$98.95', washes: 'Unlimited* washes / month', packageTitle: 'VIP WASH', featured: true },
+        { name: 'Exterior Supreme Membership', price: '$149.95', washes: '4 washes / month', packageTitle: 'EXTERIOR SUPREME' },
+        { name: 'Works Wash Membership', price: '$109', washes: '4 washes / month', packageTitle: 'WORKS WASH', note: 'Limited availability' }
     ],
-    disclaimer: '* Unlimited washes. The carwash is subject to close during acts of God, lunch breaks or any unforeseen circumstances.',
+    disclaimer: '* VIP unlimited washes. The carwash is subject to close during acts of God, lunch breaks or any unforeseen circumstances.',
     benefits: [
+        'Free hand wax once a month with every membership',
         'Keep your car clean all season',
         'Every wash comes with our 24-hour rain guarantee',
         'No appointment needed, just drive in',
@@ -388,8 +391,11 @@ export const BOOKING_OPTION_GROUPS = [
         options: DETAIL_A_LA_CARTE.map((item) => ({ value: item.name, label: `${item.name} - ${item.price}${withNote(item)}` }))
     },
     {
-        label: '❄️ Unlimited Memberships (Monthly)',
-        options: MEMBERSHIP.plans.map((plan) => ({ value: plan.name, label: `${plan.name} - ${plan.price}/month (Unlimited*)` }))
+        label: '❄️ Monthly Memberships (Free Hand Wax Monthly)',
+        options: MEMBERSHIP.plans.map((plan) => ({
+            value: plan.name,
+            label: `${plan.name} - ${plan.price}/month (${plan.washes}${plan.note ? `, ${plan.note}` : ''})`
+        }))
     },
     {
         label: '🚗 Car Wash Packages',

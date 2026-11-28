@@ -738,7 +738,7 @@ export default function DomeGallery({
                                             <p>{it.text}</p>
                                         </div>
                                     ) : (
-                                        <img src={it.src} draggable={false} alt={it.alt} />
+                                        <img loading="lazy" decoding="async" src={it.src} draggable={false} alt={it.alt} />
                                     )}
                                 </div>
                             </div>

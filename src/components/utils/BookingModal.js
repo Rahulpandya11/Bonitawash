@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './BookingModal.css';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG, EMAIL_CONFIG } from '../../config/emailConfig';
-import { BOOKING_OPTION_GROUPS, PRICE_DISCLAIMER, RAIN_GUARANTEE } from '../../constants/siteData';
+import { BOOKING_OPTION_GROUPS, MEMBERSHIP, PRICE_DISCLAIMER, RAIN_GUARANTEE } from '../../constants/siteData';
 
 const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
     const [formData, setFormData] = useState({
@@ -372,6 +372,11 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                                 ))}
                             </select>
                             <small className="form-disclaimer">{PRICE_DISCLAIMER} Car washes include our {RAIN_GUARANTEE.title.toLowerCase()}.</small>
+                            {MEMBERSHIP.plans.some((plan) => plan.name === formData.packageName) && (
+                                <small className="form-membership-perk">
+                                    <i className="fas fa-gift"></i> Includes a {MEMBERSHIP.perk.toLowerCase()}.
+                                </small>
+                            )}
                         </div>
                     </div>
 

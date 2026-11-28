@@ -17,7 +17,7 @@ export const getActivePromo = (date = new Date()) => {
     });
 };
 
-const PAGE_PROMOS = { '/gift-cards': 'winter-membership' };
+const PAGE_PROMOS = { '/services': 'winter-membership' };
 
 const PromoPopup = () => {
     const [promo, setPromo] = useState(null);

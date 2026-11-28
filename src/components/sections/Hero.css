@@ -2,7 +2,7 @@
     height: 100vh;
     min-height: 600px;
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-                url('https://i.postimg.cc/QtPH3BWk/worker-in-auto-service-is-washing-a-luxury-car-by-water-hoses-backlight-SBI-350512211.jpg') 
+                url('../../assets/hero-wash.jpg') 
                 no-repeat center/cover;
     display: flex;
     align-items: center;

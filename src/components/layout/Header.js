@@ -3,12 +3,16 @@ import { Link, NavLink } from 'react-router-dom';
 import './Header.css';
 import { NAV_LINKS } from '../../constants/siteData';
 import { openBookingForm } from '../../utils/booking';
+import HolidayLights from '../holiday/HolidayLights';
+import SantaHat from '../holiday/SantaHat';
+import { isHolidaySeason } from '../../constants/holiday';
 
 const Header = () => {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [bgOpacity, setBgOpacity] = useState(0);
+    const [holiday] = useState(isHolidaySeason);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -39,13 +43,16 @@ const Header = () => {
             <div className="container">
                 <div className="logo">
                     <Link to="/" onClick={handleNavClick}>
-                        <img
-                            className="logo-icon"
-                            width="40"
-                            height="40"
-                            src="/images/Bonita-new-image.png"
-                            alt="Bonita Carwash Logo"
-                        />
+                        <span className="logo-hat-wrap">
+                            <img
+                                className="logo-icon"
+                                width="40"
+                                height="40"
+                                src="/images/Bonita-new-image.png"
+                                alt="Bonita Carwash Logo"
+                            />
+                            {holiday && <SantaHat />}
+                        </span>
                         <span className="logo-text">Bonita Carwash</span>
                     </Link>
                 </div>
@@ -77,6 +84,7 @@ const Header = () => {
                     <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
                 </button>
             </div>
+            {holiday && <HolidayLights />}
         </header>
     );
 };

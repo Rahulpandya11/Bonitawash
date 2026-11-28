@@ -109,13 +109,13 @@ const About = () => {
                         onTouchStart={handleDragStart}
                     >
                         <div className="comparison-image">
-                            <img src="/images/20250225-DSC04949-Enhanced-NR.jpg" alt="Before Car Detailing" />
+                            <img loading="lazy" decoding="async" src="/images/20250225-DSC04949-Enhanced-NR.jpg" alt="Before Car Detailing" />
                             <span className="label before-label" style={{ opacity: sliderPosition > 80 ? 1 : 0 }}>
                                 Before
                             </span>
                         </div>
                         <div className="comparison-image after-image" style={{ clipPath: `inset(0 0 0 ${sliderPosition}%)` }}>
-                            <img src="/images/20250225-DSC04921-Enhanced-NR.jpg" alt="After Car Detailing" />
+                            <img loading="lazy" decoding="async" src="/images/20250225-DSC04921-Enhanced-NR.jpg" alt="After Car Detailing" />
                             <span className="label after-label" style={{ opacity: sliderPosition < 20 ? 1 : 0 }}>
                                 After
                             </span>
@@ -150,8 +150,8 @@ const About = () => {
                     </div>
                     <div className="about-gallery-images">
                         <div className="about-gallery-image-container">
-                            <img src="/images/20250225-DSC04922-Enhanced-NR.jpg" alt="Car Detailing 1" />
-                            <img src="/images/20250225-DSC04946-Enhanced-NR.jpg" alt="Car Detailing 2" />
+                            <img loading="lazy" decoding="async" src="/images/20250225-DSC04922-Enhanced-NR.jpg" alt="Car Detailing 1" />
+                            <img loading="lazy" decoding="async" src="/images/20250225-DSC04946-Enhanced-NR.jpg" alt="Car Detailing 2" />
                         </div>
                     </div>
                 </div>
@@ -189,10 +189,10 @@ const About = () => {
 
                     <div className="tiktok-store-images">
                         <div className="tiktok-store-image">
-                            <img src="/images/store-pokemon-toys-candy.jpg" alt="Pokémon card vending machine, plush toys and candy at Bonita Gas and Car Wash" />
+                            <img loading="lazy" decoding="async" src="/images/store-pokemon-toys-candy.jpg" alt="Pokémon card vending machine, plush toys and candy at Bonita Gas and Car Wash" />
                         </div>
                         <div className="tiktok-store-image">
-                            <img src="/images/store-toys-sunglasses-hats.jpg" alt="Trending toys, sunglasses and hats at Bonita Gas and Car Wash" />
+                            <img loading="lazy" decoding="async" src="/images/store-toys-sunglasses-hats.jpg" alt="Trending toys, sunglasses and hats at Bonita Gas and Car Wash" />
                         </div>
                     </div>
                 </div>

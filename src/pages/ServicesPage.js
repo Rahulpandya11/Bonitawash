@@ -1,5 +1,6 @@
 import React from 'react';
 import Services from '../components/sections/Services';
+import Membership from '../components/sections/Membership';
 import PageHero from '../components/layout/PageHero';
 
 const ServicesPage = () => {
@@ -12,6 +13,7 @@ const ServicesPage = () => {
                 secondaryText="See Detail Packages"
                 secondaryPath="/detailing"
             />
+            <Membership />
             <Services />
         </>
     );

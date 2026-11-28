@@ -1,0 +1,268 @@
+.membership {
+    position: relative;
+    padding: 90px 0 70px;
+    scroll-margin-top: 90px;
+}
+
+.membership .section-subtitle {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.membership-eyebrow {
+    display: table;
+    margin: 0 auto 14px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: rgba(55, 226, 213, 0.12);
+    border: 1px solid rgba(55, 226, 213, 0.35);
+    color: var(--accent-soft);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.82rem;
+}
+
+.membership-perk {
+    display: table;
+    margin: 0 auto 50px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(214, 40, 57, 0.22), rgba(22, 135, 74, 0.22));
+    border: 1px solid rgba(255, 215, 120, 0.45);
+    color: #ffe9a8;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 0 30px rgba(255, 196, 37, 0.15);
+}
+
+.membership-perk i {
+    margin-right: 8px;
+    color: #ff5a6e;
+}
+
+.membership-perk span {
+    color: var(--light);
+    font-weight: 500;
+}
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.membership-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 46px 28px 30px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(20, 40, 62, 0.92), rgba(9, 20, 34, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(2, 8, 18, 0.45);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* snow cap */
+.membership-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 10px;
+    right: 10px;
+    height: 22px;
+    border-radius: 22px 22px 60% 60% / 22px 22px 14px 14px;
+    background:
+        radial-gradient(circle at 12% 100%, #fff 9px, transparent 10px),
+        radial-gradient(circle at 34% 100%, #fff 12px, transparent 13px),
+        radial-gradient(circle at 58% 100%, #fff 8px, transparent 9px),
+        radial-gradient(circle at 80% 100%, #fff 11px, transparent 12px),
+        linear-gradient(180deg, #ffffff, #e6f3ff);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+    pointer-events: none;
+}
+
+.membership-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 215, 120, 0.6);
+    box-shadow: 0 24px 50px rgba(2, 8, 18, 0.55), 0 0 40px rgba(255, 196, 37, 0.15);
+}
+
+.membership-card.featured {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(180deg, rgba(20, 40, 62, 0.96), rgba(9, 20, 34, 0.98)) padding-box,
+        linear-gradient(135deg, #d62839, #ffc425, #16874a) border-box;
+    box-shadow: 0 22px 50px rgba(2, 8, 18, 0.55), 0 0 45px rgba(214, 40, 57, 0.2);
+}
+
+.membership-badge {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d62839, #a3162a);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(214, 40, 57, 0.4);
+}
+
+.membership-badge.limited {
+    background: linear-gradient(135deg, #16874a, #0e5f33);
+    box-shadow: 0 6px 16px rgba(22, 135, 74, 0.4);
+}
+
+.membership-card h3 {
+    margin: 18px 0 14px;
+    font-size: 1.35rem;
+    color: var(--light);
+}
+
+.membership-price {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #ffc425;
+    line-height: 1.1;
+}
+
+.membership-price span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gray);
+    margin-left: 4px;
+}
+
+.membership-washes {
+    display: inline-block;
+    margin: 14px auto 10px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(55, 226, 213, 0.14);
+    color: var(--accent-soft);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.membership-wax {
+    color: #ffe9a8;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.membership-wax i {
+    color: #ffc425;
+    margin-right: 6px;
+}
+
+.membership-features {
+    list-style: none;
+    padding: 16px 0 0;
+    margin: 0 0 24px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    text-align: left;
+    flex: 1;
+}
+
+.membership-features li {
+    padding: 5px 0;
+    color: var(--light-gray);
+    font-size: 0.93rem;
+}
+
+.membership-features i {
+    color: #3ddc84;
+    margin-right: 8px;
+}
+
+.membership-card .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+.membership-disclaimer {
+    text-align: center;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--gray);
+    margin: 22px 0 36px;
+}
+
+.membership-benefits {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 34px;
+    border-radius: 22px;
+    background: rgba(17, 35, 54, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.membership-benefits ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.membership-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--light);
+}
+
+.membership-benefits li i {
+    color: #3ddc84;
+    font-size: 1.15rem;
+}
+
+.membership-join {
+    text-align: center;
+    color: var(--light-gray);
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+.membership-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+    .membership-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .membership {
+        padding: 60px 0 50px;
+    }
+
+    .membership-perk {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .membership-benefits {
+        padding: 22px 16px;
+    }
+}

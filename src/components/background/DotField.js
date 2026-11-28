@@ -204,9 +204,15 @@ const DotField = memo(({
             rafRef.current = requestAnimationFrame(tick);
         };
 
+        const onVisibility = () => {
+            cancelAnimationFrame(rafRef.current);
+            if (!document.hidden) rafRef.current = requestAnimationFrame(tick);
+        };
+
         doResize();
         window.addEventListener('resize', resize);
         window.addEventListener('mousemove', onMouseMove, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
         rafRef.current = requestAnimationFrame(tick);
 
         rebuildRef.current = () => {
@@ -220,6 +226,7 @@ const DotField = memo(({
             clearTimeout(resizeTimer);
             window.removeEventListener('resize', resize);
             window.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('visibilitychange', onVisibility);
         };
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

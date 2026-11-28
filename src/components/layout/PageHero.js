@@ -1,12 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { openBookingForm } from '../../utils/booking';
+import HolidayChip from '../holiday/HolidayChip';
+import WinterScene from '../holiday/WinterScene';
 
 const PageHero = ({ title, subtitle, ctaText = 'Book Now', secondaryText, secondaryPath }) => {
     return (
         <section className="page-hero">
             <div className="main-container">
                 <div className="page-hero-content">
+                    <HolidayChip />
                     <p className="eyebrow">Bonita Carwash</p>
                     <h1>{title}</h1>
                     <p>{subtitle}</p>
@@ -22,6 +25,7 @@ const PageHero = ({ title, subtitle, ctaText = 'Book Now', secondaryText, second
                     </div>
                 </div>
             </div>
+            <WinterScene />
         </section>
     );
 };

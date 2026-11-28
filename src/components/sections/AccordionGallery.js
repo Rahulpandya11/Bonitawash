@@ -13,6 +13,40 @@ const DEFAULT_ITEMS = [
 
 const VIDEO_EXTENSIONS_REGEX = /\.(mp4|mov|webm|ogg)$/i;
 
+const LazyVideo = ({ src }) => {
+    const ref = useRef(null);
+    const [inView, setInView] = useState(false);
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || !('IntersectionObserver' in window)) {
+            setInView(true);
+            return undefined;
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setInView(true);
+                observer.disconnect();
+            }
+        }, { rootMargin: '300px' });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <video
+            ref={ref}
+            src={inView ? src : undefined}
+            poster={src.replace(VIDEO_EXTENSIONS_REGEX, '.jpg')}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+        />
+    );
+};
+
 const AccordionGallery = ({
     items = DEFAULT_ITEMS,
     defaultIndex = 2,
@@ -215,9 +249,9 @@ const AccordionGallery = ({
                         <span className="ag-panel__frame">
                             <span className="ag-panel__media" ref={(el) => (mediaRefs.current[i] = el)}>
                                 {isVideo ? (
-                                    <video src={item.image} autoPlay muted loop playsInline preload="metadata" />
+                                    <LazyVideo src={item.image} />
                                 ) : (
-                                    <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                                    <img loading="lazy" decoding="async" src={item.image} alt={item.alt || item.label || ''} draggable="false" />
                                 )}
                             </span>
                             <span className="ag-panel__overlay" aria-hidden="true" />

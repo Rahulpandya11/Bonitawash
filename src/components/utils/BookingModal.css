@@ -594,3 +594,16 @@
     font-style: italic;
     color: var(--gray, #97a3be);
 }
+
+.form-membership-perk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.5rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #e8f7ee;
+    color: #146c3c;
+    font-size: 0.82rem;
+    font-weight: 600;
+}

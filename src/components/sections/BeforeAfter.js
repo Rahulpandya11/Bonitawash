@@ -63,13 +63,13 @@ const BeforeAfter = ({
                     onTouchStart={handleDragStart}
                 >
                     <div className="comparison-image">
-                        <img src={beforeImage} alt="Before Car Detailing" />
+                        <img loading="lazy" decoding="async" src={beforeImage} alt="Before Car Detailing" />
                         <span className="label before-label" style={{ opacity: sliderPosition > 80 ? 1 : 0 }}>
                             Before
                         </span>
                     </div>
                     <div className="comparison-image after-image" style={{ clipPath: `inset(0 0 0 ${sliderPosition}%)` }}>
-                        <img src={afterImage} alt="After Car Detailing" />
+                        <img loading="lazy" decoding="async" src={afterImage} alt="After Car Detailing" />
                         <span className="label after-label" style={{ opacity: sliderPosition < 20 ? 1 : 0 }}>
                             After
                         </span>
