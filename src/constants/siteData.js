@@ -177,7 +177,7 @@ export const MEMBERSHIP = {
     subtitle: 'Rain, mud and road grime all season long? A monthly membership keeps your car clean all winter.',
     perk: 'Free hand wax once a month',
     plans: [
-        { name: 'VIP Wash Membership', price: '$98.95', washes: 'Unlimited* washes / month', packageTitle: 'VIP WASH', featured: true },
+        { name: 'VIP Wash Membership', price: '$299.99', washes: 'Unlimited* washes / month', packageTitle: 'VIP WASH', featured: true },
         { name: 'Exterior Supreme Membership', price: '$149.95', washes: '4 washes / month', packageTitle: 'EXTERIOR SUPREME' },
         { name: 'Works Wash Membership', price: '$109', washes: '4 washes / month', packageTitle: 'WORKS WASH', note: 'Limited availability' }
     ],
