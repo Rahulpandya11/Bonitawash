@@ -1,13 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import './Membership.css';
 import { openBookingForm } from '../utils/booking';
+import CheckoutModal from '../payment/CheckoutModal';
 import { CONTACT_DETAILS, MEMBERSHIP, SERVICE_PACKAGES } from '../../constants/siteData';
 
 const packageFeatures = (title) => SERVICE_PACKAGES.find((pkg) => pkg.title === title)?.features || [];
 
 const Membership = () => {
     const { hash } = useLocation();
+    const [checkoutPlan, setCheckoutPlan] = useState(null);
+    const closeCheckout = useCallback(() => setCheckoutPlan(null), []);
 
     useEffect(() => {
         if (hash !== '#membership') return;
@@ -19,7 +22,7 @@ const Membership = () => {
 
     const handleBuy = (e, plan) => {
         e.stopPropagation();
-        openBookingForm(plan.name);
+        setCheckoutPlan(plan);
     };
 
     return (
@@ -59,7 +62,7 @@ const Membership = () => {
                                     </ul>
                                 )}
                                 <button className="btn btn-primary" onClick={(e) => handleBuy(e, plan)}>
-                                    Buy Membership
+                                    <i className="fas fa-lock"></i> Buy Online
                                 </button>
                             </div>
                         );
@@ -82,6 +85,7 @@ const Membership = () => {
                     </div>
                 </div>
             </div>
+            <CheckoutModal plan={checkoutPlan} onClose={closeCheckout} />
         </section>
     );
 };

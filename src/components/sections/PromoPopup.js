@@ -24,6 +24,7 @@ const PromoPopup = () => {
     const { pathname } = useLocation();
 
     useEffect(() => {
+        if (pathname.startsWith('/payment/')) return undefined;
         const pagePromoId = PAGE_PROMOS[pathname];
         const active = pagePromoId
             ? SEASONAL_PROMOS.find(({ id }) => id === pagePromoId)

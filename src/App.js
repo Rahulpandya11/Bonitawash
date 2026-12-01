@@ -23,6 +23,7 @@ const GiftCardsPage = React.lazy(() => import('./pages/GiftCardsPage'));
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
+const PaymentResultPage = React.lazy(() => import('./pages/PaymentResultPage'));
 
 function AppContent() {
     const { isModalOpen, selectedPackage, openBookingModal, closeBookingModal } = useBooking();
@@ -77,6 +78,8 @@ function AppContent() {
                         <Route path="/gallery" element={<GalleryPage />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/payment/success" element={<PaymentResultPage status="success" />} />
+                        <Route path="/payment/failure" element={<PaymentResultPage status="failure" />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
                     </React.Suspense>
