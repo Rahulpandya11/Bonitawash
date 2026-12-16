@@ -15,8 +15,8 @@ const isCloverUrl = (value) => {
     }
 };
 
-const CheckoutModal = ({ plan, onClose }) => {
-    const [form, setForm] = useState(EMPTY_FORM);
+const CheckoutModal = ({ plan, onClose, initialValues, note }) => {
+    const [form, setForm] = useState(() => ({ ...EMPTY_FORM, ...initialValues }));
     const [agreed, setAgreed] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -34,6 +34,8 @@ const CheckoutModal = ({ plan, onClose }) => {
 
     if (!plan) return null;
 
+    const isMembership = Boolean(plan.id) || plan.kind === 'membership';
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm((prev) => ({ ...prev, [name]: value }));
@@ -48,7 +50,7 @@ const CheckoutModal = ({ plan, onClose }) => {
             const response = await fetch('/api/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ planId: plan.id, ...form })
+                body: JSON.stringify({ ...(plan.id ? { planId: plan.id } : { item: plan.name, note }), ...form })
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok || !isCloverUrl(data.url)) {
@@ -76,7 +78,7 @@ const CheckoutModal = ({ plan, onClose }) => {
                         <span>{plan.name}</span>
                         <strong>{plan.price}</strong>
                     </div>
-                    <p className="checkout-note">Covers one month of membership.</p>
+                    <p className="checkout-note">{isMembership ? 'Covers one month of membership.' : 'Prepay for your booking. Any price difference for vehicle size or condition is settled at the wash.'}</p>
                 </div>
 
                 <form className="booking-form" onSubmit={handleSubmit} noValidate={false}>
@@ -101,7 +103,7 @@ const CheckoutModal = ({ plan, onClose }) => {
 
                     <label className="checkout-agree">
                         <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required />
-                        <span>I agree to pay {plan.price} for one month of the {plan.name}.</span>
+                        <span>{isMembership ? `I agree to pay ${plan.price} for one month of the ${plan.name}.` : `I agree to pay ${plan.price} for ${plan.name}.`}</span>
                     </label>
 
                     {error && (

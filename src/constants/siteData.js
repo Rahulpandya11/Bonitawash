@@ -421,3 +421,27 @@ export const BOOKING_OPTION_GROUPS = [
         options: GIFT_CARDS.map((card) => ({ value: card.name, label: `${card.name} - ${card.price}` }))
     }
 ];
+
+const toCents = (price) => {
+    const match = /^\$(\d{1,5}(?:\.\d{1,2})?)$/.exec(String(price || '').trim());
+    return match ? Math.round(Number(match[1]) * 100) : null;
+};
+
+// Everything that can be paid online, keyed by the exact name shown in the booking form.
+// The server builds its price list from this same function, so prices live in one place.
+export const buildPayableCatalog = () => {
+    const catalog = new Map();
+    const add = (name, price, kind = 'service') => {
+        const amountCents = toCents(price);
+        if (name && amountCents) catalog.set(name, { name, price, amountCents, kind });
+    };
+    MEMBERSHIP.plans.forEach((plan) => add(plan.name, plan.price, 'membership'));
+    SERVICE_PACKAGES.forEach((pkg) => add(pkg.title, pkg.price));
+    WEEKDAY_DEALS.deals.forEach((deal) => add(weekdayDealOption(deal), deal.price));
+    A_LA_CARTE_SERVICES.forEach((item) => add(item.name, item.price));
+    MULTI_WASH_PACKAGES.forEach((deal) => add(deal.name, deal.price));
+    GIFT_CARDS.forEach((card) => add(card.name, card.price));
+    DETAILING_PACKAGES.forEach((pkg) => add(pkg.name, pkg.price));
+    DETAIL_A_LA_CARTE.forEach((item) => add(item.name, item.price));
+    return catalog;
+};

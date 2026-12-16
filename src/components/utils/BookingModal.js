@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import './BookingModal.css';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG, EMAIL_CONFIG } from '../../config/emailConfig';
-import { BOOKING_OPTION_GROUPS, MEMBERSHIP, PRICE_DISCLAIMER, RAIN_GUARANTEE } from '../../constants/siteData';
+import { BOOKING_OPTION_GROUPS, MEMBERSHIP, PRICE_DISCLAIMER, RAIN_GUARANTEE, buildPayableCatalog } from '../../constants/siteData';
+import CheckoutModal from '../payment/CheckoutModal';
+
+const PAYABLE = buildPayableCatalog();
 
 const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
     const [formData, setFormData] = useState({
@@ -23,6 +26,7 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
     const [photoPreview, setPhotoPreview] = useState([]);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState(null);
+    const [payItem, setPayItem] = useState(null);
 
     useEffect(() => {
         if (isOpen && selectedPackage) {
@@ -188,11 +192,15 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
 
             if (response.status === 200) {
                 setSubmitStatus('success');
-                // Reset form after 2 seconds
-                setTimeout(() => {
-                    resetForm();
-                    onClose();
-                }, 2000);
+                if (PAYABLE.has(formData.packageName)) {
+                    document.querySelector('.booking-modal-content')?.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    // Reset form after 2 seconds
+                    setTimeout(() => {
+                        resetForm();
+                        onClose();
+                    }, 2000);
+                }
             }
         } catch (error) {
             console.error('Error sending booking:', error);
@@ -219,6 +227,7 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
         setCarPhotos([]);
         setPhotoPreview([]);
         setSubmitStatus(null);
+        setPayItem(null);
     };
 
     const handleClose = () => {
@@ -229,6 +238,20 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
     };
 
     if (!isOpen) return null;
+
+    if (payItem) {
+        const [firstName = '', ...rest] = formData.ownerName.trim().split(/\s+/);
+        return (
+            <CheckoutModal
+                plan={payItem}
+                initialValues={{ firstName, lastName: rest.join(' '), email: formData.email, phone: formData.contactNumber }}
+                note={`Booking ${formData.date} ${formData.hours}:${formData.minutes} ${formData.timeSlot}, ${formData.carModel} ${formData.carNumber}`}
+                onClose={() => { resetForm(); onClose(); }}
+            />
+        );
+    }
+
+    const payable = submitStatus === 'success' ? PAYABLE.get(formData.packageName) : null;
 
     // Get today's date for min attribute
     const today = new Date().toISOString().split('T')[0];
@@ -249,6 +272,20 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                     <div className="alert alert-success">
                         <i className="fas fa-check-circle"></i>
                         Booking confirmed! We'll contact you shortly.
+                    </div>
+                )}
+
+                {payable && (
+                    <div className="booking-pay-now">
+                        <p>Pay now and skip the register, or pay when you arrive.</p>
+                        <div className="booking-pay-actions">
+                            <button type="button" className="btn btn-primary" onClick={() => setPayItem(payable)}>
+                                <i className="fas fa-lock"></i> Pay Now {payable.price}
+                            </button>
+                            <button type="button" className="btn btn-secondary" onClick={handleClose}>
+                                Pay at the Wash
+                            </button>
+                        </div>
                     </div>
                 )}
 
@@ -504,7 +541,7 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                         <button
                             type="submit"
                             className="btn btn-primary"
-                            disabled={isSubmitting}
+                            disabled={isSubmitting || submitStatus === 'success'}
                         >
                             {isSubmitting ? (
                                 <>

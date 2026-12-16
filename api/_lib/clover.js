@@ -35,7 +35,7 @@ const isCloverUrl = (value) => {
     }
 };
 
-const createCheckout = async ({ plan, customer, redirectUrls }) => {
+const createCheckout = async ({ plan, customer, note, redirectUrls }) => {
     const cfg = getConfig();
     const response = await fetch(`${cfg.baseUrl}/invoicingcheckoutservice/v1/checkouts`, {
         method: 'POST',
@@ -44,7 +44,7 @@ const createCheckout = async ({ plan, customer, redirectUrls }) => {
             customer,
             redirectUrls,
             shoppingCart: {
-                lineItems: [{ name: plan.name, note: 'One month of membership', price: plan.amountCents, unitQty: 1 }]
+                lineItems: [{ name: plan.name, ...(note ? { note } : {}), price: plan.amountCents, unitQty: 1 }]
             }
         }),
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)

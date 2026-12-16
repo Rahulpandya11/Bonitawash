@@ -1,15 +1,20 @@
-// Server-side source of truth for what each membership costs. The browser only
-// ever sends a plan id, so a tampered request can never change the amount.
-const PLANS = Object.freeze({
-    vip: Object.freeze({ name: 'VIP Wash Membership', amountCents: 29999 }),
-    'exterior-supreme': Object.freeze({ name: 'Exterior Supreme Membership', amountCents: 14995 }),
-    works: Object.freeze({ name: 'Works Wash Membership', amountCents: 10900 })
-});
+// Prices come from the same list the website shows (src/constants/siteData.js).
+// The browser only sends an item name or membership id, so it can never set the amount.
+const { MEMBERSHIP, buildPayableCatalog } = require('../../src/constants/siteData.js');
 
-const getPlan = (id) => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(PLANS, id) ? PLANS[id] : null);
+const CATALOG = buildPayableCatalog();
+const MEMBERSHIP_IDS = new Map(MEMBERSHIP.plans.map((plan) => [plan.id, plan.name]));
 
-const planByAmount = (amountCents) => Object.values(PLANS).find((plan) => plan.amountCents === amountCents) || null;
+const getItem = ({ planId, item }) => {
+    const name = typeof planId === 'string' && MEMBERSHIP_IDS.has(planId) ? MEMBERSHIP_IDS.get(planId) : item;
+    return typeof name === 'string' && CATALOG.has(name) ? CATALOG.get(name) : null;
+};
+
+const itemByAmount = (amountCents) => {
+    const matches = [...CATALOG.values()].filter((entry) => entry.amountCents === amountCents);
+    return matches.length === 1 ? matches[0] : null;
+};
 
 const formatUsd = (cents) => `$${(cents / 100).toFixed(2)}`;
 
-module.exports = { PLANS, getPlan, planByAmount, formatUsd };
+module.exports = { getItem, itemByAmount, formatUsd };

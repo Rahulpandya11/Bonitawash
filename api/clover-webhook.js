@@ -1,5 +1,5 @@
 const { getConfig, fetchPayment, verifySignature, normalizeEvent } = require('./_lib/clover');
-const { planByAmount, formatUsd } = require('./_lib/plans');
+const { itemByAmount, formatUsd } = require('./_lib/plans');
 const { sendPaymentNotification } = require('./_lib/mailer');
 const { requestRef, sendJson, readRawBody } = require('./_lib/http');
 
@@ -11,7 +11,7 @@ const amountFromMessage = (message) => {
 
 const describePayment = (event, payment) => {
     const amountCents = Number.isInteger(payment?.amount) ? payment.amount : amountFromMessage(event.message);
-    const plan = Number.isInteger(amountCents) ? planByAmount(amountCents) : null;
+    const plan = Number.isInteger(amountCents) ? itemByAmount(amountCents) : null;
     const lineItems = payment?.order?.lineItems?.elements || [];
     const card = payment?.cardTransaction || {};
 
@@ -19,7 +19,7 @@ const describePayment = (event, payment) => {
         amountCents,
         rows: [
             ['Amount', Number.isInteger(amountCents) ? formatUsd(amountCents) : event.message],
-            ['Membership', lineItems.map((item) => item.name).filter(Boolean).join(', ') || plan?.name],
+            ['Item', lineItems.map((item) => item.name).filter(Boolean).join(', ') || plan?.name],
             ['Status', event.status],
             ['Card', card.cardType && card.last4 ? `${card.cardType} ending ${card.last4}` : ''],
             ['Paid at', new Date(payment?.createdTime || Number(event.created) || Date.now()).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }) + ' (Pacific)'],
@@ -27,7 +27,7 @@ const describePayment = (event, payment) => {
             ['Checkout session ID', event.checkoutSessionId],
             ['Customer details', 'Clover Dashboard > Transactions > Payments']
         ],
-        planName: plan?.name || lineItems[0]?.name || 'Membership'
+        planName: lineItems[0]?.name || plan?.name || 'Online payment'
     };
 };
 

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import './Membership.css';
-import { openBookingForm } from '../utils/booking';
 import CheckoutModal from '../payment/CheckoutModal';
 import { CONTACT_DETAILS, MEMBERSHIP, SERVICE_PACKAGES } from '../../constants/siteData';
 
@@ -42,7 +41,7 @@ const Membership = () => {
                             <div
                                 className={`membership-card ${plan.featured ? 'featured' : ''}`}
                                 key={plan.name}
-                                onClick={() => openBookingForm(plan.name)}
+                                onClick={() => setCheckoutPlan(plan)}
                             >
                                 {plan.featured && <div className="membership-badge">Most Popular</div>}
                                 {plan.note && <div className="membership-badge limited">{plan.note}</div>}

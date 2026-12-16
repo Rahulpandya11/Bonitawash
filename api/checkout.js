@@ -1,4 +1,4 @@
-const { getPlan } = require('./_lib/plans');
+const { getItem } = require('./_lib/plans');
 const { createCheckout } = require('./_lib/clover');
 const { requestRef, sendJson, readRawBody, clientIp, createRateLimiter, siteOrigin } = require('./_lib/http');
 
@@ -9,21 +9,25 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24
 
 const clean = (value) => (typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : '');
 
+const NOTE_MAX = 120;
+
+const cleanNote = (value) => clean(value).replace(/[\u0000-\u001f\u007f<>]/g, '').slice(0, NOTE_MAX);
+
 const validate = (body) => {
-    const plan = getPlan(body.planId);
+    const plan = getItem(body);
     const firstName = clean(body.firstName);
     const lastName = clean(body.lastName);
     const email = clean(body.email).toLowerCase();
     const phoneDigits = clean(body.phone).replace(/\D/g, '');
 
-    if (!plan) return { error: 'Please choose a valid membership.' };
+    if (!plan) return { error: 'This item cannot be paid online. Please pay at the wash or call us.' };
     if (!NAME_RE.test(firstName) || !NAME_RE.test(lastName)) return { error: 'Please enter your first and last name.' };
     if (email.length > 254 || !EMAIL_RE.test(email)) return { error: 'Please enter a valid email address.' };
     if (phoneDigits && (phoneDigits.length < 10 || phoneDigits.length > 11)) return { error: 'Please enter a valid US phone number.' };
 
     const customer = { firstName, lastName, email };
     if (phoneDigits) customer.phoneNumber = phoneDigits.slice(-10);
-    return { plan, customer };
+    return { plan, customer, note: plan.kind === 'membership' ? 'One month of membership' : cleanNote(body.note) };
 };
 
 module.exports = async (req, res) => {
@@ -63,6 +67,7 @@ module.exports = async (req, res) => {
         const checkout = await createCheckout({
             plan: result.plan,
             customer: result.customer,
+            note: result.note,
             redirectUrls: {
                 success: `${origin}/payment/success`,
                 failure: `${origin}/payment/failure`
