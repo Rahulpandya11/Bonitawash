@@ -114,6 +114,7 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const payNow = e.nativeEvent?.submitter?.value === 'pay';
         setIsSubmitting(true);
         setSubmitStatus(null);
 
@@ -192,8 +193,8 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
 
             if (response.status === 200) {
                 setSubmitStatus('success');
-                if (PAYABLE.has(formData.packageName)) {
-                    document.querySelector('.booking-modal-content')?.scrollTo({ top: 0, behavior: 'smooth' });
+                if (payNow && PAYABLE.has(formData.packageName)) {
+                    setPayItem(PAYABLE.get(formData.packageName));
                 } else {
                     // Reset form after 2 seconds
                     setTimeout(() => {
@@ -239,6 +240,11 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
 
     if (!isOpen) return null;
 
+    const membership = PAYABLE.get(selectedPackage);
+    if (membership?.kind === 'membership') {
+        return <CheckoutModal plan={membership} onClose={handleClose} />;
+    }
+
     if (payItem) {
         const [firstName = '', ...rest] = formData.ownerName.trim().split(/\s+/);
         return (
@@ -251,7 +257,7 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
         );
     }
 
-    const payable = submitStatus === 'success' ? PAYABLE.get(formData.packageName) : null;
+    const payable = PAYABLE.get(formData.packageName);
 
     // Get today's date for min attribute
     const today = new Date().toISOString().split('T')[0];
@@ -275,19 +281,6 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                     </div>
                 )}
 
-                {payable && (
-                    <div className="booking-pay-now">
-                        <p>Pay now and skip the register, or pay when you arrive.</p>
-                        <div className="booking-pay-actions">
-                            <button type="button" className="btn btn-primary" onClick={() => setPayItem(payable)}>
-                                <i className="fas fa-lock"></i> Pay Now {payable.price}
-                            </button>
-                            <button type="button" className="btn btn-secondary" onClick={handleClose}>
-                                Pay at the Wash
-                            </button>
-                        </div>
-                    </div>
-                )}
 
                 {submitStatus === 'error' && (
                     <div className="alert alert-error">
@@ -540,7 +533,8 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                         </button>
                         <button
                             type="submit"
-                            className="btn btn-primary"
+                            value="book"
+                            className={payable ? 'btn btn-book-only' : 'btn btn-primary'}
                             disabled={isSubmitting || submitStatus === 'success'}
                         >
                             {isSubmitting ? (
@@ -549,10 +543,20 @@ const BookingModal = ({ isOpen, onClose, selectedPackage = '' }) => {
                                 </>
                             ) : (
                                 <>
-                                    <i className="fas fa-check"></i> Confirm Booking
+                                    <i className="fas fa-check"></i> {payable ? 'Book Only, Pay at Wash' : 'Confirm Booking'}
                                 </>
                             )}
                         </button>
+                        {payable && (
+                            <button
+                                type="submit"
+                                value="pay"
+                                className="btn btn-primary"
+                                disabled={isSubmitting || submitStatus === 'success'}
+                            >
+                                <i className="fas fa-lock"></i> Book &amp; Pay {payable.price}
+                            </button>
+                        )}
                     </div>
                 </form>
             </div>

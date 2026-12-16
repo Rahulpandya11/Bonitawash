@@ -391,13 +391,6 @@ export const BOOKING_OPTION_GROUPS = [
         options: DETAIL_A_LA_CARTE.map((item) => ({ value: item.name, label: `${item.name} - ${item.price}${withNote(item)}` }))
     },
     {
-        label: '❄️ Monthly Memberships (Free Hand Wax Monthly)',
-        options: MEMBERSHIP.plans.map((plan) => ({
-            value: plan.name,
-            label: `${plan.name} - ${plan.price}/month (${plan.washes}${plan.note ? `, ${plan.note}` : ''})`
-        }))
-    },
-    {
         label: '🚗 Car Wash Packages',
         options: SERVICE_PACKAGES.map((pkg) => ({ value: pkg.title, label: `${pkg.title} - ${pkg.price}` }))
     },
@@ -415,10 +408,6 @@ export const BOOKING_OPTION_GROUPS = [
     {
         label: '💰 Multi-Wash Deals',
         options: MULTI_WASH_PACKAGES.map((deal) => ({ value: deal.name, label: `${deal.name} - ${deal.price} (Save ${deal.savings})` }))
-    },
-    {
-        label: '🎁 Gift Cards',
-        options: GIFT_CARDS.map((card) => ({ value: card.name, label: `${card.name} - ${card.price}` }))
     }
 ];
 
@@ -428,6 +417,7 @@ const toCents = (price) => {
 };
 
 // Everything that can be paid online, keyed by the exact name shown in the booking form.
+// Gift cards are sold offline only, so they are left out on purpose.
 // The server builds its price list from this same function, so prices live in one place.
 export const buildPayableCatalog = () => {
     const catalog = new Map();
@@ -440,7 +430,6 @@ export const buildPayableCatalog = () => {
     WEEKDAY_DEALS.deals.forEach((deal) => add(weekdayDealOption(deal), deal.price));
     A_LA_CARTE_SERVICES.forEach((item) => add(item.name, item.price));
     MULTI_WASH_PACKAGES.forEach((deal) => add(deal.name, deal.price));
-    GIFT_CARDS.forEach((card) => add(card.name, card.price));
     DETAILING_PACKAGES.forEach((pkg) => add(pkg.name, pkg.price));
     DETAIL_A_LA_CARTE.forEach((item) => add(item.name, item.price));
     return catalog;
