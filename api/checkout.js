@@ -1,6 +1,6 @@
 const { getPlan } = require('./_lib/plans');
 const { createCheckout } = require('./_lib/clover');
-const { sendJson, readRawBody, clientIp, createRateLimiter, siteOrigin } = require('./_lib/http');
+const { requestRef, sendJson, readRawBody, clientIp, createRateLimiter, siteOrigin } = require('./_lib/http');
 
 const allowRequest = createRateLimiter({ limit: 8, windowMs: 10 * 60 * 1000 });
 
@@ -27,6 +27,7 @@ const validate = (body) => {
 };
 
 module.exports = async (req, res) => {
+    const ref = requestRef(req);
     if (req.method !== 'POST') {
         res.setHeader('Allow', 'POST');
         return sendJson(res, 405, { error: 'Method not allowed' });
@@ -34,13 +35,15 @@ module.exports = async (req, res) => {
 
     const origin = siteOrigin(req);
     if (req.headers.origin && req.headers.origin !== origin) {
-        return sendJson(res, 403, { error: 'Forbidden' });
+        console.warn('[checkout] refused', { ref, status: 403, reason: 'origin mismatch', origin: req.headers.origin });
+        return sendJson(res, 403, { error: 'Forbidden', ref });
     }
     if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
         return sendJson(res, 415, { error: 'Unsupported content type' });
     }
     if (!allowRequest(clientIp(req))) {
-        return sendJson(res, 429, { error: 'Too many attempts. Please wait a few minutes and try again.' });
+        console.warn('[checkout] refused', { ref, status: 429, reason: 'rate limited' });
+        return sendJson(res, 429, { error: 'Too many attempts. Please wait a few minutes and try again.', ref });
     }
 
     let body;
@@ -67,9 +70,9 @@ module.exports = async (req, res) => {
         });
         return sendJson(res, 200, { url: checkout.href });
     } catch (err) {
-        console.error('[checkout] failed', { code: err.code, message: err.message, detail: err.detail });
         const status = err.code === 'CLOVER_NOT_CONFIGURED' ? 503 : 502;
-        return sendJson(res, status, { error: 'Online payment is temporarily unavailable. Please try again or call us.' });
+        console.error('[checkout] failed', { ref, method: req.method, route: '/api/checkout', status, code: err.code, message: err.message, detail: err.detail, stack: err.stack });
+        return sendJson(res, status, { error: 'Online payment is temporarily unavailable. Please try again or call us.', ref });
     }
 };
 

@@ -1,7 +1,7 @@
 const { getConfig, fetchPayment, verifySignature, normalizeEvent } = require('./_lib/clover');
 const { planByAmount, formatUsd } = require('./_lib/plans');
 const { sendPaymentNotification } = require('./_lib/mailer');
-const { sendJson, readRawBody } = require('./_lib/http');
+const { requestRef, sendJson, readRawBody } = require('./_lib/http');
 
 const amountFromMessage = (message) => {
     const match = /(\d+(?:\.\d{1,2})?)/.exec(message || '');
@@ -32,6 +32,8 @@ const describePayment = (event, payment) => {
 };
 
 module.exports = async (req, res) => {
+    const ref = requestRef(req);
+    const log = (level, message, extra) => console[level](`[clover-webhook] ${message}`, { ref, method: req.method, route: '/api/clover-webhook', ...extra });
     if (req.method !== 'POST') {
         res.setHeader('Allow', 'POST');
         return sendJson(res, 405, { error: 'Method not allowed' });
@@ -46,33 +48,36 @@ module.exports = async (req, res) => {
 
     const secret = (process.env.CLOVER_WEBHOOK_SECRET || '').trim();
     if (!secret) {
-        console.error('[clover-webhook] CLOVER_WEBHOOK_SECRET is not set');
-        return sendJson(res, 503, { error: 'Not configured' });
+        log('error', 'not configured', { status: 503, reason: 'CLOVER_WEBHOOK_SECRET missing' });
+        return sendJson(res, 503, { error: 'Not configured', ref });
     }
     if (!verifySignature(rawBody, req.headers['clover-signature'], secret)) {
-        console.warn('[clover-webhook] rejected: invalid or missing signature');
-        return sendJson(res, 401, { error: 'Invalid signature' });
+        log('warn', 'rejected', { status: 401, reason: req.headers['clover-signature'] ? 'bad or expired signature' : 'missing Clover-Signature header', headerNames: Object.keys(req.headers) });
+        return sendJson(res, 401, { error: 'Invalid signature', ref });
     }
 
     let event;
     try {
         event = normalizeEvent(JSON.parse(rawBody.toString('utf8')));
     } catch {
-        return sendJson(res, 400, { error: 'Invalid payload' });
+        log('warn', 'rejected', { status: 400, reason: 'payload is not JSON' });
+        return sendJson(res, 400, { error: 'Invalid payload', ref });
     }
 
     let merchantId;
     try {
         merchantId = getConfig().merchantId;
     } catch {
-        return sendJson(res, 503, { error: 'Not configured' });
+        log('error', 'not configured', { status: 503, reason: 'Clover merchant id missing' });
+        return sendJson(res, 503, { error: 'Not configured', ref });
     }
     if (event.merchantId && event.merchantId !== merchantId) {
-        console.warn('[clover-webhook] rejected: merchant mismatch');
-        return sendJson(res, 403, { error: 'Forbidden' });
+        log('warn', 'rejected', { status: 403, reason: 'merchant mismatch' });
+        return sendJson(res, 403, { error: 'Forbidden', ref });
     }
 
     if (event.type !== 'PAYMENT' || event.status !== 'APPROVED') {
+        log('info', 'ignored', { status: 200, type: event.type, paymentStatus: event.status, paymentId: event.id });
         return sendJson(res, 200, { received: true, notified: false });
     }
 
@@ -85,9 +90,11 @@ module.exports = async (req, res) => {
             rows: details.rows
         });
     } catch (err) {
-        console.error('[clover-webhook] notification email failed', { code: err.code, message: err.message });
-        return sendJson(res, 500, { error: 'Notification failed' });
+        log('error', 'notification email failed', { status: 500, paymentId: event.id, code: err.code, message: err.message, stack: err.stack });
+        return sendJson(res, 500, { error: 'Notification failed', ref });
     }
+
+    log('info', 'notified', { status: 200, paymentId: event.id, amountCents: details.amountCents, enriched: Boolean(payment) });
 
     return sendJson(res, 200, { received: true, notified: true });
 };

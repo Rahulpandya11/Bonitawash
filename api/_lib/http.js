@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+
 const MAX_BODY_BYTES = 16 * 1024;
 
 const sendJson = (res, status, body) => {
@@ -58,4 +60,6 @@ const siteOrigin = (req) => {
     return `${proto}://${host}`;
 };
 
-module.exports = { sendJson, readRawBody, clientIp, createRateLimiter, siteOrigin };
+const requestRef = (req) => String(req.headers['x-vercel-id'] || req.headers['x-request-id'] || crypto.randomUUID()).slice(0, 128);
+
+module.exports = { requestRef, sendJson, readRawBody, clientIp, createRateLimiter, siteOrigin };
